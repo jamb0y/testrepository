@@ -1,0 +1,178 @@
+ <!DOCTYPE html>
+<html lang="uk">
+    <h1>Анкета для вступу на куси програмування</h1>
+   <style>
+    body {
+        font-family: "Trebuchet MS", sans-serif;
+        background: #000;
+        color: #ff1c1c;
+        margin: 0;
+        padding: 40px;
+    }
+    h2 {
+        text-align: center;
+        color: #ff3b3f;
+        text-shadow: 0 0 10px #ff0000;
+        font-size: 32px;
+    }
+    form {
+        border: 3px solid #ff0000;
+        padding:25px;
+        background: linear-gradient(#1a0000, #000);
+        box-shadow: 0 0 20px #ff0000;
+    }
+    fieldset {
+        border: 2 px solid #ff0000;
+        padding: 15px;
+        margin-bottom: 25px;
+        background: rgba(225, 0, 0, 0.08);
+    }
+
+    legend {
+        padding: 5px 15px;
+        border: 2px solid #ff0000;
+        background: #300;
+        color: #ff4d4f;
+        font-weight: bold;
+        text-shadow: 0 0 8px #ff0000;
+
+    }
+
+    label {
+        padding: 5px 15px;
+        border: 2px solid #ff0000;
+        background: #300;
+        color: #ff4d4f;
+        font-weight: bold;
+        text-shadow: 0 0 8px #ff0000;
+
+    }
+
+    input,select,textarea {
+        padding: 5px 15px;
+        border:  solid #ff0000;
+        background: #300;
+        color: #ff4d4f;
+        font-weight: bold;
+        text-shadow: 0 0 8px #ff0000;
+
+    }
+     input[type="radio"],input[type="checkbox"] {
+        margin-right: 6px;
+        width: auto;
+        accent-color: #ff0000;
+      
+        transform: scale(1.3)
+    
+    }
+    button {
+        padding: 5px 15px;
+        border:  solid #ff0000;
+        background: #300;
+        color: #ff4d4f;
+        font-weight: bold;
+        text-shadow: 0 0 8px #ff0000;
+
+    }
+     input[type="range"]{
+        padding: 5px 15px;
+        border:  solid #ff0000;
+        background: #300;
+        color: #ff4d4f;
+        font-weight: bold;
+        text-shadow: 0 0 8px #ff0000;
+        accent-color: #ff0000;
+
+    }
+   </style>
+   
+   
+   
+   
+   
+    <form action="https//httpbin.org/post" method="POST">
+        <fieldset>
+
+            <legend>Особиста інформація</legend>
+            <label for="pib">ПІБ</label>
+            <input type="text" id="pib" name="pib" placeholder="Іванов Іван Іванович" required>
+
+             <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="example@gmail.com" required>
+            
+            <label for="phone">Номер телефону</label>
+            <input type="tel" id="phone" name="phone" placeholder="+380*********" required>
+
+            <label for="date">Дата народження</label>
+            <input type="date" id="date" name="date" required>
+</fieldset>
+<fieldset>
+            <legend>Вхід на сайт</legend>
+            <label for="password">Пароль</label>
+            <input type="password" id="password" name="password"  required>
+            <label for="password">Підтвердіть пароль</label>
+            <input type="password" id="password" name="password"  required>
+            </fieldset>
+
+        <fieldset>
+            <legend>Ваш рівень знань</legend>
+            <div>
+            <label class="inline"><input type="radio" name="level"value="begginer" required>Новачок</label>
+             <label class="inline"><input type="radio" name="level"value="junior" required>Junior</label>
+              <label class="inline"><input type="radio" name="level"value="middle" required>Middle</label>
+               <label class="inline"><input type="radio" name="level"value="senior" required>Senior</label>
+</div>
+</fieldset>
+        <fieldset>
+        
+        <legend>Які мови програмування вже вивчали:</legend>
+        <div>
+       <label class="inline"><input type="checkbox" name="langs"value="html_css" required>HTML/CSS</label>
+        <label class="inline"><input type="checkbox" name="langs"value="php" required>PHP</label>
+        <label class="inline"><input type="checkbox" name="langs"value="python" required>Python</label>
+        <label class="inline"><input type="checkbox" name="langs"value="C++" required>C++</label>
+
+       </div> 
+       </fieldset>
+
+       <fieldset>
+        <legend>Вибір курсу</legend>
+        <label for="course">Оберіть напрямок</label>
+        <select id="course" name="course" required>
+            <option value="" disabled selected>- Оберіть курс -</option>
+
+            <optgroup label="Frontend">
+            <option value="html_css">HTML+CSS</option>
+            <option value="js_basic">JavaScript(базовий)</option>
+            <option value="react">React</option>
+            </optgroup>
+
+            <optgroup label="Backend">
+            <option value="python">Python</option>
+            <option value="nodejs">Node.js</option>
+            <option value="java">Java Spring</option>
+            </optgroup>
+
+            <optgroup label="Інше">
+            <option value="mobile">Мобільна розробка</option>
+            <option value="gamedev">GameDev (Unity)</option>
+            </optgroup>
+        </select>
+       </fieldset>
+
+       <fieldset>
+       <label for="rating">Чи готові навчатись онлайн?</label>
+       <input type="range" id="rating" name="rating" min="0" max="10" value="7" oninput="rating_output.value=this.value">
+       <output id="rating_output">7</output>
+</fieldset>
+       <fieldset>
+       <label for="comment">Додаткові побажання та коментарі</label>
+       <textarea id="comment" name="comment" rows="4" placeholder="Ваш текст..."></textarea>
+       <input type="hidden" name="source" value="course-form"
+    
+
+       <button type="submit">Надіслати заявку</button>
+       <button type="reset">Очистити заявку</button>
+</fieldset>
+
+    </form>
